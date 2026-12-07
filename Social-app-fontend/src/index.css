@@ -124,6 +124,56 @@
   .ig-typing-dot {
     animation: igTypingPulse 1.2s ease-in-out infinite;
   }
+
+  /* Toast notification: true-black-flat, quiet, no progress bar, no bounce */
+  .ig-toast-container {
+    --toastify-font-family: theme("fontFamily.sans");
+    --toastify-toast-offset: 16px;
+    --toastify-toast-width: min(380px, calc(100vw - 32px));
+    --toastify-toast-min-height: 44px;
+    --toastify-toast-padding: 10px 10px 10px 14px;
+    --toastify-toast-bd-radius: 12px;
+    --toastify-color-dark: #161616;
+    --toastify-text-color-dark: #ffffff;
+    --toastify-toast-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+    padding: 0 !important;
+  }
+
+  .ig-toast-item {
+    @apply border border-ig-raised bg-ig-rule font-sans text-[13px] font-medium leading-[1.4] text-ig-text;
+    gap: 10px;
+    margin-bottom: 8px !important;
+    border-radius: 12px !important;
+  }
+
+  .ig-toast-item .Toastify__toast-icon {
+    width: 16px;
+    margin-inline-end: 0;
+    align-items: center;
+    justify-content: center;
+    animation: none;
+  }
+
+  .ig-toast-enter {
+    animation: igToastIn 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .ig-toast-exit {
+    animation: igToastOut 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  @media only screen and (max-width: 480px) {
+    .ig-toast-container {
+      width: 100vw !important;
+      padding: 12px 16px 0 !important;
+    }
+
+    .ig-toast-item {
+      width: 100% !important;
+      border-radius: 12px !important;
+      margin-bottom: 8px !important;
+    }
+  }
 }
 
 @keyframes igModalIn {
@@ -196,6 +246,28 @@
   }
   100% {
     background-position: 200% 0%;
+  }
+}
+
+@keyframes igToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes igToastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
   }
 }
 

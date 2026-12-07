@@ -4,12 +4,10 @@ import { Link, useNavigate } from "react-router-dom";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
-  Camera,
   ChevronLeft,
   Eye,
   EyeOff,
-  Heart,
-  MessageCircle,
+  Wifi,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
@@ -21,6 +19,7 @@ import AuthSplashScreen, {
   BrandLogo,
   InstagramGradientGlyph,
 } from "../Common/AuthSplashScreen";
+import loginIphonePreview from "./login-iphone-preview.webp";
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -83,7 +82,9 @@ const Login = () => {
     } catch (error) {
       setIsLoggingIn(false);
       if (error.response && error.response.data) {
-        toast.error(error.response.data.error || t("auth.genericError"));
+        const rawMessage = error.response.data.message;
+        const message = Array.isArray(rawMessage) ? rawMessage[0] : rawMessage;
+        toast.error(message || t("auth.genericError"));
       } else {
         toast.error(t("auth.networkError"));
       }
@@ -97,32 +98,70 @@ const Login = () => {
       <div className="flex min-h-screen flex-col justify-between bg-ig-ground text-ig-text">
         <main className="flex flex-1 items-center justify-center px-4 py-8 md:px-8 lg:px-12">
           <div className="mx-auto grid w-full max-w-[1040px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Editorial showcase (true-black, no gradients/emojis/blur) */}
-            <div className="hidden flex-col items-start justify-center lg:flex">
-              <div className="mb-6">
-                <InstagramGradientGlyph size={44} />
+            {/* Editorial showcase: real app screenshot in true-black iPhone frame */}
+            <div className="hidden flex-col items-center justify-center lg:flex">
+              <div className="mb-6 flex w-full max-w-[380px] items-center gap-3.5">
+                <InstagramGradientGlyph size={38} />
+                <h1 className="text-[20px] font-semibold leading-[1.3] tracking-tight text-ig-text">
+                  {t("auth.heroTitle")}
+                </h1>
               </div>
 
-              <h1 className="mb-8 max-w-[440px] text-[24px] font-semibold leading-[1.3] tracking-tight text-ig-text">
-                {t("auth.heroTitle")}
-              </h1>
+              <div
+                className="relative w-[276px] rounded-[44px] border border-ig-raised bg-ig-surface p-[10px]"
+                aria-label={t("auth.showcaseLabel")}
+              >
+                {/* Hardware side buttons */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[3px] top-[88px] h-6 w-[2px] rounded-l bg-ig-raised"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[3px] top-[128px] h-11 w-[2px] rounded-l bg-ig-raised"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[3px] top-[182px] h-11 w-[2px] rounded-l bg-ig-raised"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-[3px] top-[144px] h-14 w-[2px] rounded-r bg-ig-raised"
+                />
 
-              <div className="w-full max-w-[360px] rounded-panel border border-ig-border bg-ig-surface p-5">
-                <div className="mb-4 flex items-center justify-between border-b border-ig-rule pb-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-ig-border bg-ig-ground text-ig-text">
-                      <Camera size={16} strokeWidth={1.5} aria-hidden="true" />
-                    </span>
-                    <span className="text-[14px] font-semibold text-ig-text">
-                      {t("auth.showcaseLabel")}
-                    </span>
+                {/* iPhone OLED screen */}
+                <div className="overflow-hidden rounded-[34px] border border-ig-border bg-ig-ground">
+                  {/* iOS Status Bar + Dynamic Island */}
+                  <div
+                    aria-hidden="true"
+                    className="flex h-8 items-center justify-between bg-ig-ground px-5 text-[11px] font-semibold tabular-nums text-ig-text"
+                  >
+                    <span>9:41</span>
+                    <div className="flex h-[18px] w-[76px] items-center justify-end rounded-full border border-ig-border bg-ig-ground pr-2">
+                      <span className="h-2 w-2 rounded-full border border-ig-raised bg-ig-surface" />
+                    </div>
+                    <div className="flex items-center gap-1.5 text-ig-text">
+                      <Wifi size={12} strokeWidth={2} />
+                      <span className="inline-flex h-[10px] w-[18px] items-center rounded-[2.5px] border border-ig-muted p-[1.5px]">
+                        <span className="h-full w-full rounded-[1px] bg-ig-text" />
+                      </span>
+                    </div>
                   </div>
-                  <Heart size={16} strokeWidth={1.5} className="text-ig-like" aria-hidden="true" />
-                </div>
-                <div className="flex aspect-[4/3] items-center justify-center rounded-media border border-ig-border bg-ig-ground">
-                  <div className="flex flex-col items-center gap-2 text-ig-muted">
-                    <MessageCircle size={28} strokeWidth={1.5} aria-hidden="true" />
-                    <span className="text-[13px]">{t("auth.showcaseCaption")}</span>
+
+                  {/* Live app mobile feed screenshot */}
+                  <img
+                    src={loginIphonePreview}
+                    alt={t("auth.showcaseCaption")}
+                    className="block h-auto w-full select-none"
+                    draggable={false}
+                  />
+
+                  {/* iOS Home Indicator */}
+                  <div
+                    aria-hidden="true"
+                    className="flex items-center justify-center bg-ig-ground pb-2 pt-1.5"
+                  >
+                    <span className="h-[4px] w-[96px] rounded-full bg-ig-text/80" />
                   </div>
                 </div>
               </div>
