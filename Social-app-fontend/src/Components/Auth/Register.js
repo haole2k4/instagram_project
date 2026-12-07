@@ -61,7 +61,9 @@ const Register = () => {
       }
     } catch (error) {
       if (error.response && error.response.data) {
-        toast.error(error.response.data.error || t("auth.genericError"));
+        const rawMessage = error.response.data.message;
+        const message = Array.isArray(rawMessage) ? rawMessage[0] : rawMessage;
+        toast.error(message || t("auth.genericError"));
       } else {
         toast.error(t("auth.networkError"));
       }
