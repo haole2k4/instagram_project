@@ -12,13 +12,26 @@ const instance = axios.create({
   withCredentials: true, // Cho phép gửi cookie với request
 });
 
+const isAuthEndpoint = (url = "") =>
+  url.includes("/auth/login") ||
+  url.includes("/auth/register") ||
+  url.includes("/auth/refresh");
+
 // Thêm interceptor để đính kèm token vào headers
 instance.interceptors.request.use(
   (config) => {
+    if (isAuthEndpoint(config.url)) {
+      if (config.headers) {
+        delete config.headers["Authorization"];
+      }
+      return config;
+    }
+
     const state = injectedStore?.getState?.();
     const token = state?.login?.accessToken;
 
     if (token) {
+      config.headers = config.headers || {};
       config.headers["Authorization"] = `Bearer ${token}`;
     }
     return config;
@@ -27,11 +40,6 @@ instance.interceptors.request.use(
 );
 
 let refreshPromise = null;
-
-const isAuthEndpoint = (url = "") =>
-  url.includes("/auth/login") ||
-  url.includes("/auth/register") ||
-  url.includes("/auth/refresh");
 
 instance.interceptors.response.use(
   (response) => response.data,

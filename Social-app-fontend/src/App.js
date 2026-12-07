@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import RouterApp from "./Routes/RouterApp";
-import { ToastContainer } from "react-toastify";
+import AppToastContainer from "./Components/Common/AppToastContainer";
 import TopLoadingBar from "./Components/Common/TopLoadingBar";
 
 function App() {
@@ -19,12 +19,7 @@ function App() {
           }
         />
       </Routes>
-      <ToastContainer
-        position="top-right"
-        autoClose={3000}
-        theme="dark"
-        toastClassName="!bg-ig-raised !text-ig-text !border !border-ig-border !rounded-panel !shadow-lg"
-      />
+      <AppToastContainer />
     </BrowserRouter>
   );
 }

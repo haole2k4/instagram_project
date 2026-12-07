@@ -5,6 +5,7 @@ import com.example.backend_instagram.service.RoleService;
 import com.example.backend_instagram.utils.SecurityUtils;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import com.nimbusds.jose.util.Base64;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -39,6 +40,8 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
+import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
 import org.springframework.security.oauth2.server.resource.web.access.BearerTokenAccessDeniedHandler;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -99,12 +102,40 @@ public class SecurityConfiguration {
       )
       .oauth2ResourceServer(oauth2 ->
         oauth2
+          .bearerTokenResolver(bearerTokenResolver())
           .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter()))
           .authenticationEntryPoint(caep)
       )
       .formLogin(f -> f.disable());
 
     return http.build();
+  }
+
+  @Bean
+  public BearerTokenResolver bearerTokenResolver() {
+    DefaultBearerTokenResolver delegate = new DefaultBearerTokenResolver();
+    return request -> isPublicEndpoint(request) ? null : delegate.resolve(request);
+  }
+
+  static boolean isPublicEndpoint(HttpServletRequest request) {
+    String path = request.getServletPath();
+    if (path == null || path.isEmpty()) {
+      path = request.getRequestURI();
+    }
+    if (path == null) {
+      return false;
+    }
+    return (
+      "/api/v1/auth/login".equals(path) ||
+      "/api/v1/auth/register".equals(path) ||
+      "/api/v1/auth/refresh".equals(path) ||
+      "/actuator/health".equals(path) ||
+      path.startsWith("/actuator/health/") ||
+      "/ws".equals(path) ||
+      path.startsWith("/ws/") ||
+      "/ws-native".equals(path) ||
+      path.startsWith("/ws-native/")
+    );
   }
 
   private SecretKey getSecretKey() {
