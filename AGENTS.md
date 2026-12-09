@@ -23,7 +23,7 @@ Quy tắc làm việc cho AI agent (và người) trong repo `haole2k4/instagram
 
 ## Tài liệu và cấu hình tham khảo
 
-- [README.md](README.md): tổng quan hệ thống, cách chạy Docker Compose / Kubernetes (kind), Redis cache, RabbitMQ, auto-deploy và các biến môi trường.
+- [README.md](README.md): tổng quan hệ thống, cách chạy Docker Compose / Kubernetes (kind), Redis cache, RabbitMQ, CI và các biến môi trường.
 - [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md): hướng thẩm mỹ đã chốt cho UI (palette true-black, typography, layout, motion, anti-pattern và bề mặt Admin).
 - [docs/ADMIN_SPEC.md](docs/ADMIN_SPEC.md): đặc tả phần quản trị (RBAC, trạng thái tài khoản, kiểm duyệt nội dung/báo cáo, audit log, database schema và API `/api/v1/admin/**`).
 - [docs/WEBSOCKET.md](docs/WEBSOCKET.md): giao thức WebSocket / STOMP realtime (xác thực JWT, user destination, luồng gửi tin nhắn và thông báo).
