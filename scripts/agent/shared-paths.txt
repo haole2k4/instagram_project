@@ -9,7 +9,6 @@ Makefile
 docker-compose.yml
 .github/*
 k8s/*
-deploy/*
 scripts/*
 localstack-init/*
 backend_instagram/pom.xml
