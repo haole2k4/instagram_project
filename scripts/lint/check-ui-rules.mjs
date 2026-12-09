@@ -186,6 +186,38 @@ function checkFile(filePath, srcDir, violations) {
       });
     }
 
+    if (isAdmin) {
+      const ADMIN_HEX_ALLOWLIST = new Set([
+        '#000',
+        '#000000',
+        '#0a0a0a',
+        '#111',
+        '#111111',
+        '#161616',
+        '#1a1a1a',
+        '#2a2a2a',
+        '#3a3a3a',
+        '#949494',
+        '#b4b4b4',
+        '#0095f6',
+        '#1877f2',
+        '#ff3040',
+        '#fff',
+        '#ffffff',
+      ]);
+      for (const m of line.matchAll(/#([0-9a-fA-F]{3,8})\b/g)) {
+        const hex = `#${m[1].toLowerCase()}`;
+        if (!ADMIN_HEX_ALLOWLIST.has(hex)) {
+          violations.push({
+            file: relPath,
+            line: lineNum,
+            rule: 'admin-palette',
+            message: `Off-palette hex color "${hex}" in src/Admin/ (use true-black Admin palette tokens)`,
+          });
+        }
+      }
+    }
+
     if (
       /text-\[(?:[0-9]|10)(?:\.\d+)?px\]|font-size\s*:\s*(?:[0-9]|10)(?:\.\d+)?px/i.test(
         line,
