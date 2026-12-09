@@ -52,6 +52,7 @@ jobs:
               - 'localstack-init/**'
             scripts:
               - 'scripts/**'
+              - 'scripts/lint/**'
               - 'k8s/create-secrets.sh'
               - 'localstack-init/**'
             k8s:
@@ -109,6 +110,10 @@ jobs:
           cache-dependency-path: Social-app-fontend/pnpm-lock.yaml
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Lint UI rules
+        run: pnpm run lint:ui
+      - name: Lint i18n keys
+        run: pnpm run lint:i18n
       - name: Run unit tests
         # Note: pnpm v9 parses `--watchAll=false` as a pnpm option unless `--` is passed;
         # `CI=true pnpm test -- --watchAll=false` passes `--watchAll=false` to react-app-rewired/Jest.
@@ -186,6 +191,8 @@ jobs:
         run: JWT_BASE64_SECRET=dummy docker compose config -q
       - name: Syntax-check shell scripts
         run: bash -n scripts/agent/*.sh scripts/githooks/* k8s/create-secrets.sh localstack-init/*.sh
+      - name: Check repo rules
+        run: bash scripts/lint/check-repo-rules.sh
 
   k8s-validate:
     name: Validate Kubernetes manifests
